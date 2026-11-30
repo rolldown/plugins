@@ -364,7 +364,7 @@ describe('filterPresetsWithConfigResolved', () => {
   })
 })
 
-// oxlint-disable-next-line typescript/no-unsafe-type-assertion
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion, typescript/no-unsafe-class-instance-assignment
 const fakeEnvironment = { name: 'client' } as PartialEnvironment
 
 describe('filterPresetsWithEnvironment', () => {
@@ -389,7 +389,7 @@ describe('filterPresetsWithEnvironment', () => {
   })
 
   test('passes PartialEnvironment to the hook', () => {
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion, typescript/no-unsafe-class-instance-assignment
     const env = { name: 'ssr' } as PartialEnvironment
     const preset: RolldownBabelPreset = {
       preset: presetA,
