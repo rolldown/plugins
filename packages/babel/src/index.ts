@@ -125,7 +125,9 @@ async function babelPlugin(rawOptions: PluginOptions): Promise<Plugin> {
       },
     },
     closeBundle() {
-      if (!this.meta.watchMode) stopWorkerPool()
+      // In `build --watch`, this hook runs after each rebuild, and `closeWatcher` stops the pool.
+      // The Vite dev server runs this hook only when it closes, and never runs `closeWatcher`.
+      if (!this.meta.watchMode || this.environment?.mode === 'dev') stopWorkerPool()
     },
     closeWatcher() {
       stopWorkerPool()
