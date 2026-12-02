@@ -130,10 +130,85 @@ function makeIdFilterToMatchWithQuery(input: string | RegExp): string | RegExp {
   return makeRegexIdFilterToMatchWithQuery(input)
 }
 
-function makeRegexIdFilterToMatchWithQuery(input: RegExp) {
-  return new RegExp(
-    // replace `$` with `(?:\?.*)?$` (ignore `\$`)
-    input.source.replace(/(?<!\\)\$/g, '(?:\\?.*)?$'),
-    input.flags,
-  )
+interface DollarCandidate {
+  index: number
+  inBackref: boolean
+}
+
+function makeRegexIdFilterToMatchWithQuery(input: RegExp): RegExp {
+  const { source, flags } = input
+  if (!source.includes('$')) {
+    return new RegExp(source, flags)
+  }
+
+  const isUnicodeSets = flags.includes('v')
+  let charClassDepth = 0
+  let hasNamedGroup = false
+  let inBackref = false
+  const candidates: DollarCandidate[] = []
+
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i]
+    if (ch === '\\') {
+      if (charClassDepth === 0 && source[i + 1] === 'k' && source[i + 2] === '<') {
+        inBackref = true
+        i += 2
+      } else {
+        i += 1
+      }
+      continue
+    }
+
+    if (inBackref && (ch === '>' || ch === '[' || ch === '(')) {
+      inBackref = false
+    }
+
+    if (ch === '[') {
+      if (isUnicodeSets) {
+        charClassDepth += 1
+      } else if (charClassDepth === 0) {
+        charClassDepth = 1
+      }
+      continue
+    }
+
+    if (ch === ']' && charClassDepth > 0) {
+      charClassDepth -= 1
+      continue
+    }
+
+    if (charClassDepth === 0) {
+      if (
+        ch === '(' &&
+        source[i + 1] === '?' &&
+        source[i + 2] === '<' &&
+        source[i + 3] !== '=' &&
+        source[i + 3] !== '!'
+      ) {
+        hasNamedGroup = true
+        const groupNameEnd = source.indexOf('>', i + 3)
+        if (groupNameEnd !== -1) {
+          i = groupNameEnd
+          continue
+        }
+      }
+
+      if (ch === '$') {
+        candidates.push({ index: i, inBackref })
+      }
+    }
+  }
+
+  let rewritten = ''
+  let lastIndex = 0
+  for (const candidate of candidates) {
+    if (hasNamedGroup && candidate.inBackref) {
+      continue
+    }
+    rewritten += `${source.slice(lastIndex, candidate.index)}(?:\\?.*)?$`
+    lastIndex = candidate.index + 1
+  }
+  rewritten += source.slice(lastIndex)
+
+  return new RegExp(rewritten, flags)
 }
