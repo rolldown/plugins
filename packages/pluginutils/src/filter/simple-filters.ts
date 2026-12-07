@@ -142,66 +142,63 @@ function makeRegexIdFilterToMatchWithQuery(input: RegExp): RegExp {
   }
 
   const isUnicodeSets = flags.includes('v')
+  let state: 'pattern' | 'characterClass' | 'groupName' | 'backreferenceName' = 'pattern'
   let charClassDepth = 0
   let hasNamedGroup = false
-  let inBackref = false
   const candidates: DollarCandidate[] = []
 
   for (let i = 0; i < source.length; i++) {
     const ch = source[i]
     if (ch === '\\') {
-      if (charClassDepth === 0 && source[i + 1] === 'k' && source[i + 2] === '<') {
-        inBackref = true
-        i += 2
-      } else {
+      i += 1
+      if (state === 'pattern' && source.startsWith('k<', i)) {
+        state = 'backreferenceName'
         i += 1
       }
       continue
     }
 
-    if (inBackref && (ch === '>' || ch === '[' || ch === '(')) {
-      inBackref = false
-    }
-
-    if (ch === '[') {
-      if (isUnicodeSets) {
-        charClassDepth += 1
-      } else if (charClassDepth === 0) {
-        charClassDepth = 1
-      }
-      continue
-    }
-
-    if (ch === ']' && charClassDepth > 0) {
-      charClassDepth -= 1
-      continue
-    }
-
-    if (charClassDepth === 0) {
-      if (
-        ch === '(' &&
-        source[i + 1] === '?' &&
-        source[i + 2] === '<' &&
-        source[i + 3] !== '=' &&
-        source[i + 3] !== '!'
-      ) {
-        hasNamedGroup = true
-        const groupNameEnd = source.indexOf('>', i + 3)
-        if (groupNameEnd !== -1) {
-          i = groupNameEnd
-          continue
+    switch (state) {
+      case 'characterClass':
+        if (ch === '[' && isUnicodeSets) {
+          charClassDepth += 1
+        } else if (ch === ']') {
+          charClassDepth -= 1
+          if (charClassDepth === 0) {
+            state = 'pattern'
+          }
         }
-      }
-
-      if (ch === '$') {
-        candidates.push({ index: i, inBackref })
-      }
+        break
+      case 'groupName':
+        if (ch === '>') {
+          state = 'pattern'
+        }
+        break
+      case 'pattern':
+      case 'backreferenceName':
+        if (ch === '[') {
+          state = 'characterClass'
+          charClassDepth = 1
+        } else if (ch === '(') {
+          state = 'pattern'
+          if (source.startsWith('?<', i + 1) && source[i + 3] !== '=' && source[i + 3] !== '!') {
+            state = 'groupName'
+            hasNamedGroup = true
+            i += 2
+          }
+        } else if (ch === '>') {
+          state = 'pattern'
+        } else if (ch === '$') {
+          candidates.push({ index: i, inBackref: state === 'backreferenceName' })
+        }
+        break
     }
   }
 
   let rewritten = ''
   let lastIndex = 0
   for (const candidate of candidates) {
+    // Without a named group, `\k` is an identity escape and a following `$` can be an anchor.
     if (hasNamedGroup && candidate.inBackref) {
       continue
     }

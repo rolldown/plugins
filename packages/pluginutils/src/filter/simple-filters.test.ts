@@ -207,4 +207,9 @@ describe('makeIdFiltersToMatchWithQuery', () => {
     expectWithAnyQuery((path) => namedGroup.test(path), '/$app/$app.js', true)
     expectWithAnyQuery((path) => namedGroup.test(path), '/$app/other.js', false)
   })
+
+  test('rewrites `$` after a legacy `\\k` escape', () => {
+    const legacyEscape = makeIdFiltersToMatchWithQuery(new RegExp('^\\k<file$'))
+    expectWithAnyQuery((path) => legacyEscape.test(path), 'k<file', true)
+  })
 })
