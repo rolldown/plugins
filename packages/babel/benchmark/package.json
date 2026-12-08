@@ -10,8 +10,8 @@
     "build:parallel": "rolldown -c configs/parallel.ts"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.4",
-    "@babel/plugin-proposal-decorators": "^8.0.2",
+    "@babel/core": "^8.1.5",
+    "@babel/plugin-proposal-decorators": "^8.1.5",
     "@oxc-node/cli": "catalog:",
     "@rolldown/benchmark-utils": "workspace:*",
     "@rolldown/plugin-babel": "workspace:*",
