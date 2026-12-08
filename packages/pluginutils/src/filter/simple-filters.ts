@@ -135,6 +135,14 @@ interface DollarCandidate {
   inBackref: boolean
 }
 
+const REGEX_SCAN_STATE = {
+  PATTERN: 0,
+  CHARACTER_CLASS: 1,
+  GROUP_NAME: 2,
+  BACKREF_NAME: 3,
+} as const
+type RegexScanState = (typeof REGEX_SCAN_STATE)[keyof typeof REGEX_SCAN_STATE]
+
 function makeRegexIdFilterToMatchWithQuery(input: RegExp): RegExp {
   const { source, flags } = input
   if (!source.includes('$')) {
@@ -142,7 +150,7 @@ function makeRegexIdFilterToMatchWithQuery(input: RegExp): RegExp {
   }
 
   const isUnicodeSets = flags.includes('v')
-  let state: 'pattern' | 'characterClass' | 'groupName' | 'backreferenceName' = 'pattern'
+  let state: RegexScanState = REGEX_SCAN_STATE.PATTERN
   let charClassDepth = 0
   let hasNamedGroup = false
   const candidates: DollarCandidate[] = []
@@ -151,45 +159,45 @@ function makeRegexIdFilterToMatchWithQuery(input: RegExp): RegExp {
     const ch = source[i]
     if (ch === '\\') {
       i += 1
-      if (state === 'pattern' && source.startsWith('k<', i)) {
-        state = 'backreferenceName'
+      if (state === REGEX_SCAN_STATE.PATTERN && source.startsWith('k<', i)) {
+        state = REGEX_SCAN_STATE.BACKREF_NAME
         i += 1
       }
       continue
     }
 
     switch (state) {
-      case 'characterClass':
+      case REGEX_SCAN_STATE.CHARACTER_CLASS:
         if (ch === '[' && isUnicodeSets) {
           charClassDepth += 1
         } else if (ch === ']') {
           charClassDepth -= 1
           if (charClassDepth === 0) {
-            state = 'pattern'
+            state = REGEX_SCAN_STATE.PATTERN
           }
         }
         break
-      case 'groupName':
+      case REGEX_SCAN_STATE.GROUP_NAME:
         if (ch === '>') {
-          state = 'pattern'
+          state = REGEX_SCAN_STATE.PATTERN
         }
         break
-      case 'pattern':
-      case 'backreferenceName':
+      case REGEX_SCAN_STATE.PATTERN:
+      case REGEX_SCAN_STATE.BACKREF_NAME:
         if (ch === '[') {
-          state = 'characterClass'
+          state = REGEX_SCAN_STATE.CHARACTER_CLASS
           charClassDepth = 1
         } else if (ch === '(') {
-          state = 'pattern'
+          state = REGEX_SCAN_STATE.PATTERN
           if (source.startsWith('?<', i + 1) && source[i + 3] !== '=' && source[i + 3] !== '!') {
-            state = 'groupName'
+            state = REGEX_SCAN_STATE.GROUP_NAME
             hasNamedGroup = true
             i += 2
           }
         } else if (ch === '>') {
-          state = 'pattern'
+          state = REGEX_SCAN_STATE.PATTERN
         } else if (ch === '$') {
-          candidates.push({ index: i, inBackref: state === 'backreferenceName' })
+          candidates.push({ index: i, inBackref: state === REGEX_SCAN_STATE.BACKREF_NAME })
         }
         break
     }
