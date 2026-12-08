@@ -197,7 +197,7 @@ describe('makeIdFiltersToMatchWithQuery', () => {
     expectWithAnyQuery((path) => negatedClass.test(path), '/foo/bar.min.js', true)
     expectWithAnyQuery((path) => negatedClass.test(path), '/foo/$bar.js', false)
 
-    const unicodeSetsClass = makeIdFiltersToMatchWithQuery(/^\/[[$a-z]--[q]]+\.js$/v)
+    const unicodeSetsClass = makeIdFiltersToMatchWithQuery(/^\/[[[a-z]--[q]]$]+\.js$/v)
     expectWithAnyQuery((path) => unicodeSetsClass.test(path), '/$bar.js', true)
     expectWithAnyQuery((path) => unicodeSetsClass.test(path), '/q.js', false)
   })
