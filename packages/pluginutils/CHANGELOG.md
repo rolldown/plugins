@@ -1,3 +1,8 @@
+## <small>[1.1.2](https://github.com/rolldown/plugins/compare/pluginutils%401.1.1...pluginutils%401.1.2) (2026-12-09)</small>
+### Bug Fixes
+
+* **pluginutils:** only rewrite assertion `$` in `makeIdFiltersToMatchWithQuery` ([#180](https://github.com/rolldown/plugins/issues/180)) ([5cb02e1](https://github.com/rolldown/plugins/commit/5cb02e1bcb6c386549a753bfd9dae66807265c1b))
+
 ## <small>[1.1.1](https://github.com/rolldown/plugins/compare/pluginutils%401.1.0...pluginutils%401.1.1) (2026-11-13)</small>
 ### Bug Fixes
 
