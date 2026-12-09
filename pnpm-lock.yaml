@@ -211,8 +211,8 @@ catalogs:
       specifier: ^1.4.0
       version: 1.4.0
     vite:
-      specifier: ^8.4.1
-      version: 8.4.1
+      specifier: ^8.4.2
+      version: 8.4.2
 
 patchedDependencies:
   '@emotion/babel-plugin@11.13.5': 64c3abe077201c134e02da80a2ecfd08d233b080e0bd52f72bc193ff152aea4a
@@ -239,7 +239,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11))
 
   examples:
     devDependencies:
@@ -248,7 +248,7 @@ importers:
         version: 1.65.2
       vite:
         specifier: 'catalog:'
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
 
   examples/emotion:
     dependencies:
@@ -276,10 +276,10 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)))(vite@8.4.1(@types/node@26.6.11))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.11)))(vite@8.4.2(@types/node@26.6.11))
       vite:
         specifier: 'catalog:'
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
 
   examples/jsx-remove-attributes:
     dependencies:
@@ -301,10 +301,10 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)))(vite@8.4.1(@types/node@26.6.11))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.11)))(vite@8.4.2(@types/node@26.6.11))
       vite:
         specifier: 'catalog:'
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
 
   examples/styled-jsx:
     dependencies:
@@ -329,10 +329,10 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)))(vite@8.4.1(@types/node@26.6.11))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.11)))(vite@8.4.2(@types/node@26.6.11))
       vite:
         specifier: 'catalog:'
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
 
   examples/transform-imports:
     devDependencies:
@@ -341,7 +341,7 @@ importers:
         version: link:../../packages/transform-imports
       vite:
         specifier: 'catalog:'
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
 
   internal-packages/benchmark-utils:
     devDependencies:
@@ -411,7 +411,7 @@ importers:
         version: 1.4.0
       vite:
         specifier: 'catalog:'
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
 
   packages/babel/benchmark:
     devDependencies:
@@ -460,7 +460,7 @@ importers:
         version: 0.2.17
       vite:
         specifier: 'catalog:'
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
 
   packages/emotion/benchmark:
     dependencies:
@@ -531,7 +531,7 @@ importers:
         version: 0.2.17
       vite:
         specifier: 'catalog:'
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
 
   packages/jsx-remove-attributes/benchmark:
     dependencies:
@@ -585,14 +585,14 @@ importers:
   packages/oxc-unshadowed-visitor:
     devDependencies:
       '@oxc-project/types':
-        specifier: ^0.162.0
-        version: 0.162.0
+        specifier: ^0.161.0
+        version: 0.161.0
       oxc-parser:
-        specifier: ^0.162.0
-        version: 0.162.0
+        specifier: ^0.161.0
+        version: 0.161.0
       oxc-walker:
         specifier: ^1.1.1
-        version: 1.1.1(@oxc-project/types@0.162.0)(oxc-parser@0.162.0)(rolldown@1.4.0)
+        version: 1.1.1(@oxc-project/types@0.161.0)(oxc-parser@0.161.0)(rolldown@1.4.0)
       rolldown:
         specifier: 'catalog:'
         version: 1.4.0
@@ -619,7 +619,7 @@ importers:
         version: 1.33.0
       oxc-walker:
         specifier: ^1.1.1
-        version: 1.1.1(@oxc-project/types@0.160.0)(oxc-parser@0.162.0)(rolldown@1.4.0)
+        version: 1.1.1(@oxc-project/types@0.161.0)(oxc-parser@0.161.0)(rolldown@1.4.0)
       rolldown-string:
         specifier: ^0.3.1
         version: 0.3.1(rolldown@1.4.0)
@@ -632,7 +632,7 @@ importers:
         version: 0.2.17
       vite:
         specifier: 'catalog:'
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
 
   packages/styled-jsx/benchmark:
     dependencies:
@@ -690,7 +690,7 @@ importers:
         version: 0.3.1(rolldown@1.4.0)
       vite:
         specifier: ^8.0.0
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.11)
     devDependencies:
       rolldown:
         specifier: 'catalog:'
@@ -1115,124 +1115,124 @@ packages:
   '@oxc-node/core@1.0.3':
     resolution: {integrity: sha512-nCf344Buctq97lqkgutKcbkPxaiQ6PYVm0QkOoqicURpFeunRErySsSSvHLf/+hrLrK5YkIBgumaIaW2WKx+TA==}
 
-  '@oxc-parser/binding-android-arm-eabi@0.162.0':
-    resolution: {integrity: sha512-zQPzW27l3cG4C35bgQRErvfJnpeeO3A0Aj8raXQMH7619SS+Wjlg+m3hB2QQXGPrGP+ea3ZyAI9YLwXcwP3aBA==}
+  '@oxc-parser/binding-android-arm-eabi@0.161.0':
+    resolution: {integrity: sha512-7rZxHs0ZndC5wp8OAooueAJp+qMjycAvhGerKMg8Kc3y2x7pdvqJ6m9YxIwZ/cao0/w9R5/HL63zRMWrL7+PYQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
 
-  '@oxc-parser/binding-android-arm64@0.162.0':
-    resolution: {integrity: sha512-SPy8pD3va+FvmXuyBv/KDN/KJ/5lx4OsVeR29WocSgoasXTnMNNEs/6Qga+kbmjLiI+PxJE+4tsc6f1/eI4NBg==}
+  '@oxc-parser/binding-android-arm64@0.161.0':
+    resolution: {integrity: sha512-v8cNS3rcfFCbWBstttbhi784bMIqdGB3r8+LxHEM5umHR2XkQWiaOX7I/0lnUHF1f5zLSlA818sqg7TKFBn0Wg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
 
-  '@oxc-parser/binding-darwin-arm64@0.162.0':
-    resolution: {integrity: sha512-gUcP8eunHV2jJ1qJ2iNMmSUTq2NhBLYiErhRLzHUv0bFg0FxWjRr3LvcewO5a9DskSD+3VL5Om2FUUycX2Yjjw==}
+  '@oxc-parser/binding-darwin-arm64@0.161.0':
+    resolution: {integrity: sha512-m06qAJmRZfG2wIDZIunFmsf4E1CqzbEO54Gdll4bf9ahUOpL6JcnJHe/TRH3jbWJSJwc6ddxVyDI16N+oxhhoQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@oxc-parser/binding-darwin-x64@0.162.0':
-    resolution: {integrity: sha512-bTvQIVZ7TucWmdJbIYbEITSkguopZvdJw/JttzAX1Rxu2/YOxmwW3gnT03p3hlz02603Lld829RmEFbW9uXgWQ==}
+  '@oxc-parser/binding-darwin-x64@0.161.0':
+    resolution: {integrity: sha512-sxeOif3jV42oXbi2ruVjE7Z/vH3ifxUqbLvDdp4EjOj7R/6ADMelvj39Ra845uYR7akzZAF1AUu/8VdOmPociw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@oxc-parser/binding-freebsd-x64@0.162.0':
-    resolution: {integrity: sha512-p2F0MoN+s93VuQeUO1E2NcwhjWyuHSSM7v5F1+pqOePLXj3M24FJvptckhP1H14hSBj+FLWJbrKx+mx0S//cQA==}
+  '@oxc-parser/binding-freebsd-x64@0.161.0':
+    resolution: {integrity: sha512-z2BzdDvFOFZ9GD58+cW/+wX76BU2vhzxpt8CHtcvlWT1O9CTuy3tuJAQbrvNCae89JbAzNG1RCvTTr8X7qSeEg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
 
-  '@oxc-parser/binding-linux-arm-gnueabihf@0.162.0':
-    resolution: {integrity: sha512-9PvEejW0r1J+AWX8Vs1sKdBMbz13W0MIEYzip0hMnJ3ZcvKkU73r70NrC7PowiELT1jlvEssHI56brapPVQOqQ==}
+  '@oxc-parser/binding-linux-arm-gnueabihf@0.161.0':
+    resolution: {integrity: sha512-nTcaamp9wEgYcfW5IJP2sMJhyf74x5kvVGFVCr35e+7ieJsjL+Gat/zqg+CtWsluEVAbqQ8A6MC8WyXkhz0a0w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxc-parser/binding-linux-arm-musleabihf@0.162.0':
-    resolution: {integrity: sha512-UHuYTlZHzZoq7N+bL3f1sknw8JnF5tbNgzOIvr6rxlX6xCKo73R9vPedFfaGpeP4Pycmt4MrHYwBifbsObut/A==}
+  '@oxc-parser/binding-linux-arm-musleabihf@0.161.0':
+    resolution: {integrity: sha512-+/FA+S20pxKPmo9oXjCf6JXrs3/mzC4iUYI+bDJQt/4jYGeqrbI89wI2k5v3fOUdVHyjPfT6C6GIH6eoch63Hw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxc-parser/binding-linux-arm64-gnu@0.162.0':
-    resolution: {integrity: sha512-/PCrxa6cymN9yOLCxfrgK9uC56GhKwcsU02c6v1lgYT+XsPL4wTVSt9oW0dI4+9XAJIbllRY6c8zEmJutZ017w==}
+  '@oxc-parser/binding-linux-arm64-gnu@0.161.0':
+    resolution: {integrity: sha512-mqNTntheFrojC2pEb+D9IdyZ5wHyFojljrG/x2uG2MnAiKGE7UUcIKUUHR1MRl9hq0uonEt/NG3UiIuUzdY+Ww==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-parser/binding-linux-arm64-musl@0.162.0':
-    resolution: {integrity: sha512-eCg2aFpQrzUsii1yRpLEOhnTOHPpHA7cmNcLmWZsdaYMNn8QN1rO+i1xD9AO9J28yIz3NOnSCjca9Rs9Olh8uw==}
+  '@oxc-parser/binding-linux-arm64-musl@0.161.0':
+    resolution: {integrity: sha512-pxicq28qXK4lZvascRUuRC0okky2Zo4fCX0X/Iv7UynmkronmpmDVvD6Sn6Uhuv7ZyhiS1sSU8mRrvuLq6P3UQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@oxc-parser/binding-linux-ppc64-gnu@0.162.0':
-    resolution: {integrity: sha512-kVs7RCSB26PMta4vlAsWLwry42ba3zSIgK1EG9VGUlpftTDYAwyiAdtrstNuJQIk0SAY0Q+MyAB45yik4Nrijg==}
+  '@oxc-parser/binding-linux-ppc64-gnu@0.161.0':
+    resolution: {integrity: sha512-jNXHd8V/QR/bDRIxuR4R/9Ivvk6sIy2lKmxAt4Ieilye2bXtaBqoOCME2BVFB+TwliMb9vMXM5F9Vt8z9l6DAg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-parser/binding-linux-riscv64-gnu@0.162.0':
-    resolution: {integrity: sha512-G5uoTDRZtQLvL8b2wbSDlQQP2oD26UJz5nNm3X8cdx80TSjgAGeaz+SJjQgwHNqn5LxskRqqXIA+qVXOxoQKpA==}
+  '@oxc-parser/binding-linux-riscv64-gnu@0.161.0':
+    resolution: {integrity: sha512-DrOazxIhCet2iIhQRtbZbT2qlVb/uVNf77IDWbArqW0qtudtz0tGMPPMyUD7UUmxChl8H9Mg9tSqJfM1Li2PeA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-parser/binding-linux-riscv64-musl@0.162.0':
-    resolution: {integrity: sha512-Px2tEtkEHMJ+dXWVnFVlR4olKWd/Y47gU062RUm6krG5ZmqaWPGi3zkz+BmD5InvV8tEhEPTqtpphHj5l5mkTg==}
+  '@oxc-parser/binding-linux-riscv64-musl@0.161.0':
+    resolution: {integrity: sha512-HTjh2FpM6qOp+4kYfsxeU76idnLy4ReVR07mBfOH1usyWm8fk7vf8mZA/Qawd88lu3VFmoiHof+t6mAgSFBAvg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
     libc: [musl]
 
-  '@oxc-parser/binding-linux-s390x-gnu@0.162.0':
-    resolution: {integrity: sha512-NNCW2bNXkvCawhYRXom+ysAcd0WCSnmJ2G1ubXqVQlUQaYw4UoCmiaRu8Xo2lr3nxknGKmL43oF6S+1XG9StpA==}
+  '@oxc-parser/binding-linux-s390x-gnu@0.161.0':
+    resolution: {integrity: sha512-pmj+3FQhHMRhdJcgdkeOqZ1Gj9B2WqvWuPvESj2qfJSEnLbTcJ/hyq3/WWJvEyGe7tf/Jn8R+etrsrxEhg9a+g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-parser/binding-linux-x64-gnu@0.162.0':
-    resolution: {integrity: sha512-PDETa6OyXtBy+OR5lJH/pXqEZPybK3m2z40vHQ6MPyK0axSa6+SSzfsvxmjAAYPrePn5gRXencCZY9aYhCINxA==}
+  '@oxc-parser/binding-linux-x64-gnu@0.161.0':
+    resolution: {integrity: sha512-ON0kPWLOJx9eS9439MjARiYqiI8GsbqV6QMYpNZiFy/Qbv8C6ZOksI5FIQNBT9tkd/29bk12HlqGaAPNwN8Vgg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-parser/binding-linux-x64-musl@0.162.0':
-    resolution: {integrity: sha512-O9QVr+/47UajoPnVG6YJT9LjrDzTgwjDr6Xze8RQSkz9V1fRuCW8BzTJIV15wIWyGgB1xrgTtirK+ECYCZYlIg==}
+  '@oxc-parser/binding-linux-x64-musl@0.161.0':
+    resolution: {integrity: sha512-dD+mCEBAeD9CledlhuO1Sbrh7l/0CAt/qH+ZMZY7ASTV/K7wkuUm+U5bRmiZcV3VqRD51uDkDvI7BVdims7EqQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@oxc-parser/binding-openharmony-arm64@0.162.0':
-    resolution: {integrity: sha512-XqNNENQ3onb5WkQmchSv6zvMMSne1PjWpCFfOYf+8KYgiaRSqWbo/h/8djZ9T5JwU+C6JxInJ33KgyY22/cP/g==}
+  '@oxc-parser/binding-openharmony-arm64@0.161.0':
+    resolution: {integrity: sha512-kvDtrs7WonODzo+/RGHlUoB6RjZqiyz0NiVvMKAD1uAKwiIt6cViCoyWpGSG8yeroiP+j9CUqplGxeEPasayZg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
 
-  '@oxc-parser/binding-win32-arm64-msvc@0.162.0':
-    resolution: {integrity: sha512-2Q01su/r/5GLelVShWdUYXP1oIRKA+PiHcQ9YegDJIj/R4GyRejyqunO0/fgdlFGUMx0XexMojQSA2T8UNHtZA==}
+  '@oxc-parser/binding-win32-arm64-msvc@0.161.0':
+    resolution: {integrity: sha512-FVsENeErPX95cc/zZ//iOIOlUO7EjlrmhZBUTaYo5vDTI10zuuSXelcFwCHv9FHpRoQ94yDp73NQo02Uc6m8rg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
 
-  '@oxc-parser/binding-win32-ia32-msvc@0.162.0':
-    resolution: {integrity: sha512-P//y7jRf0k52hJJMuZXxwqjbbY6p//KfIGWTS7SAr7DSg/5z/8VXxbUi5dWyyVi2Cu7Mr/J71gaGJ7FIHICOzA==}
+  '@oxc-parser/binding-win32-ia32-msvc@0.161.0':
+    resolution: {integrity: sha512-45YlP50q9WxwIX24S+NYeeNCI+QSZ+Yj86xzYAKMFmeq4vLMp/jCGY/G3mOvCiAr+U4r38DB31bn86OCH7Xa1g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ia32]
     os: [win32]
 
-  '@oxc-parser/binding-win32-x64-msvc@0.162.0':
-    resolution: {integrity: sha512-vSzAKruc1NWf6JFqxGIf41k+qh/0fuuYgCp4ZGMcHnuoJ8XeUqccImhbwcT777I6vZ/6gUzOj0VdmSf0PwclKg==}
+  '@oxc-parser/binding-win32-x64-msvc@0.161.0':
+    resolution: {integrity: sha512-XbGwtNTFWtTn6s5O+PQgDlht4JSfcdb35LVI4Dx5qug92C1r9KcFd/gy1/w9Z3w/+UyGp8Fnl8Y5dYLNHrtGTQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -1242,9 +1242,6 @@ packages:
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
-
-  '@oxc-project/types@0.162.0':
-    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
 
   '@oxfmt/binding-android-arm-eabi@0.81.0':
     resolution: {integrity: sha512-wlb5bszpOCKBg52In0Hrqz8zdzjQ8hQtZjdnfC3rZp2ondwPqUwwXuBZku0h6FEvK08DnZhzztB+DvtmmHrByg==}
@@ -2507,8 +2504,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  oxc-parser@0.162.0:
-    resolution: {integrity: sha512-XPZLahJqf6Jx/smzvY9OWJE8V2ITTmFMhDfE9KGCkl+k5fbZ3Yu9KXxTaxKBGYYc7Qs+LgQPL22rcw9SwI3Drg==}
+  oxc-parser@0.161.0:
+    resolution: {integrity: sha512-l1gf4O5aRXIAcrxqknUJMWH+qVTG9v2AeBNrHz7EDxn8ncoZa/1qy/6Wy8M8EGngcZrxK4Jt00kIH3yebLWiGA==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   oxc-walker@1.1.1:
@@ -2826,13 +2823,13 @@ packages:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
 
-  vite@8.4.1:
-    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
+  vite@8.4.2:
+    resolution: {integrity: sha512-d4dCHvfwICKgIMhjM/z7jeDck0b8i/Wx+gXXKNPeJ/kWiwssd8b0euHVSV1AXPJfnT/WcTIaxsueWBemexUpzw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
       '@types/node': ^20.19.0 || >=22.12.0
-      '@vitejs/devtools': ^0.7.1 || ^0.8.0
+      '@vitejs/devtools': ^0.7.1 || ^0.8.0 || ^0.9.0
       esbuild: ^0.27.0 || ^0.28.0
       jiti: '>=1.21.0'
       less: ^4.0.0
@@ -3377,68 +3374,66 @@ snapshots:
       '@oxc-node/core-win32-ia32-msvc': 1.0.3
       '@oxc-node/core-win32-x64-msvc': 1.0.3
 
-  '@oxc-parser/binding-android-arm-eabi@0.162.0':
+  '@oxc-parser/binding-android-arm-eabi@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-android-arm64@0.162.0':
+  '@oxc-parser/binding-android-arm64@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-darwin-arm64@0.162.0':
+  '@oxc-parser/binding-darwin-arm64@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-darwin-x64@0.162.0':
+  '@oxc-parser/binding-darwin-x64@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-freebsd-x64@0.162.0':
+  '@oxc-parser/binding-freebsd-x64@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-arm-gnueabihf@0.162.0':
+  '@oxc-parser/binding-linux-arm-gnueabihf@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-arm-musleabihf@0.162.0':
+  '@oxc-parser/binding-linux-arm-musleabihf@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-arm64-gnu@0.162.0':
+  '@oxc-parser/binding-linux-arm64-gnu@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-arm64-musl@0.162.0':
+  '@oxc-parser/binding-linux-arm64-musl@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-ppc64-gnu@0.162.0':
+  '@oxc-parser/binding-linux-ppc64-gnu@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-riscv64-gnu@0.162.0':
+  '@oxc-parser/binding-linux-riscv64-gnu@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-riscv64-musl@0.162.0':
+  '@oxc-parser/binding-linux-riscv64-musl@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-s390x-gnu@0.162.0':
+  '@oxc-parser/binding-linux-s390x-gnu@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-x64-gnu@0.162.0':
+  '@oxc-parser/binding-linux-x64-gnu@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-linux-x64-musl@0.162.0':
+  '@oxc-parser/binding-linux-x64-musl@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-openharmony-arm64@0.162.0':
+  '@oxc-parser/binding-openharmony-arm64@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-win32-arm64-msvc@0.162.0':
+  '@oxc-parser/binding-win32-arm64-msvc@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-win32-ia32-msvc@0.162.0':
+  '@oxc-parser/binding-win32-ia32-msvc@0.161.0':
     optional: true
 
-  '@oxc-parser/binding-win32-x64-msvc@0.162.0':
+  '@oxc-parser/binding-win32-x64-msvc@0.161.0':
     optional: true
 
   '@oxc-project/types@0.160.0': {}
 
   '@oxc-project/types@0.161.0': {}
-
-  '@oxc-project/types@0.162.0': {}
 
   '@oxfmt/binding-android-arm-eabi@0.81.0':
     optional: true
@@ -3680,7 +3675,7 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.4.0':
     optional: true
 
-  '@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11))':
+  '@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.11))':
     dependencies:
       '@babel/core': 8.1.5
       artichokie: 0.4.6
@@ -3689,7 +3684,7 @@ snapshots:
     optionalDependencies:
       '@babel/plugin-transform-runtime': 8.1.5(@babel/core@8.1.5)
       '@babel/runtime': 8.1.5
-      vite: 8.4.1(@types/node@26.6.11)
+      vite: 8.4.2(@types/node@26.6.11)
     optional: true
 
   '@rolldown/pluginutils@1.1.1': {}
@@ -3895,12 +3890,12 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)))(vite@8.4.1(@types/node@26.6.11))':
+  '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.11)))(vite@8.4.2(@types/node@26.6.11))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.1(@types/node@26.6.11)
+      vite: 8.4.2(@types/node@26.6.11)
     optionalDependencies:
-      '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11))
+      '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.5)(@babel/plugin-transform-runtime@8.1.5(@babel/core@8.1.5))(@babel/runtime@8.1.5)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.11))
 
   '@vitejs/release-scripts@1.11.0':
     dependencies:
@@ -3914,14 +3909,14 @@ snapshots:
       tinyexec: 1.5.1
       verkit: 0.5.0
 
-  '@vitest/mocker@5.1.2(vite@8.4.1(@types/node@26.6.11))':
+  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@26.6.11))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.1(@types/node@26.6.11)
+      vite: 8.4.2(@types/node@26.6.11)
 
   '@vitest/spy@5.1.2': {}
 
@@ -4248,40 +4243,34 @@ snapshots:
 
   obug@3.0.0: {}
 
-  oxc-parser@0.162.0:
+  oxc-parser@0.161.0:
     dependencies:
-      '@oxc-project/types': 0.162.0
+      '@oxc-project/types': 0.161.0
     optionalDependencies:
-      '@oxc-parser/binding-android-arm-eabi': 0.162.0
-      '@oxc-parser/binding-android-arm64': 0.162.0
-      '@oxc-parser/binding-darwin-arm64': 0.162.0
-      '@oxc-parser/binding-darwin-x64': 0.162.0
-      '@oxc-parser/binding-freebsd-x64': 0.162.0
-      '@oxc-parser/binding-linux-arm-gnueabihf': 0.162.0
-      '@oxc-parser/binding-linux-arm-musleabihf': 0.162.0
-      '@oxc-parser/binding-linux-arm64-gnu': 0.162.0
-      '@oxc-parser/binding-linux-arm64-musl': 0.162.0
-      '@oxc-parser/binding-linux-ppc64-gnu': 0.162.0
-      '@oxc-parser/binding-linux-riscv64-gnu': 0.162.0
-      '@oxc-parser/binding-linux-riscv64-musl': 0.162.0
-      '@oxc-parser/binding-linux-s390x-gnu': 0.162.0
-      '@oxc-parser/binding-linux-x64-gnu': 0.162.0
-      '@oxc-parser/binding-linux-x64-musl': 0.162.0
-      '@oxc-parser/binding-openharmony-arm64': 0.162.0
-      '@oxc-parser/binding-win32-arm64-msvc': 0.162.0
-      '@oxc-parser/binding-win32-ia32-msvc': 0.162.0
-      '@oxc-parser/binding-win32-x64-msvc': 0.162.0
+      '@oxc-parser/binding-android-arm-eabi': 0.161.0
+      '@oxc-parser/binding-android-arm64': 0.161.0
+      '@oxc-parser/binding-darwin-arm64': 0.161.0
+      '@oxc-parser/binding-darwin-x64': 0.161.0
+      '@oxc-parser/binding-freebsd-x64': 0.161.0
+      '@oxc-parser/binding-linux-arm-gnueabihf': 0.161.0
+      '@oxc-parser/binding-linux-arm-musleabihf': 0.161.0
+      '@oxc-parser/binding-linux-arm64-gnu': 0.161.0
+      '@oxc-parser/binding-linux-arm64-musl': 0.161.0
+      '@oxc-parser/binding-linux-ppc64-gnu': 0.161.0
+      '@oxc-parser/binding-linux-riscv64-gnu': 0.161.0
+      '@oxc-parser/binding-linux-riscv64-musl': 0.161.0
+      '@oxc-parser/binding-linux-s390x-gnu': 0.161.0
+      '@oxc-parser/binding-linux-x64-gnu': 0.161.0
+      '@oxc-parser/binding-linux-x64-musl': 0.161.0
+      '@oxc-parser/binding-openharmony-arm64': 0.161.0
+      '@oxc-parser/binding-win32-arm64-msvc': 0.161.0
+      '@oxc-parser/binding-win32-ia32-msvc': 0.161.0
+      '@oxc-parser/binding-win32-x64-msvc': 0.161.0
 
-  oxc-walker@1.1.1(@oxc-project/types@0.160.0)(oxc-parser@0.162.0)(rolldown@1.4.0):
+  oxc-walker@1.1.1(@oxc-project/types@0.161.0)(oxc-parser@0.161.0)(rolldown@1.4.0):
     optionalDependencies:
-      '@oxc-project/types': 0.160.0
-      oxc-parser: 0.162.0
-      rolldown: 1.4.0
-
-  oxc-walker@1.1.1(@oxc-project/types@0.162.0)(oxc-parser@0.162.0)(rolldown@1.4.0):
-    optionalDependencies:
-      '@oxc-project/types': 0.162.0
-      oxc-parser: 0.162.0
+      '@oxc-project/types': 0.161.0
+      oxc-parser: 0.161.0
       rolldown: 1.4.0
 
   oxfmt@0.81.0:
@@ -4591,22 +4580,22 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  vite@8.4.1(@types/node@26.6.11):
+  vite@8.4.2(@types/node@26.6.11):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
       postcss: 8.5.34
-      rolldown: 1.3.4
+      rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
       '@types/node': 26.6.11
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
 
-  vitest@5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)):
+  vitest@5.1.2(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.1(@types/node@26.6.11))
+      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@26.6.11))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -4617,7 +4606,7 @@ snapshots:
       tinybench: 6.2.4
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.4.1(@types/node@26.6.11)
+      vite: 8.4.2(@types/node@26.6.11)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.11

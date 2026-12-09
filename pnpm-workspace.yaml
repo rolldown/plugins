@@ -22,11 +22,14 @@ catalogs:
     '@swc/plugin-styled-jsx': ^20.0.4
     '@swc/plugin-transform-imports': ^18.0.4
     rolldown: ^1.4.0
-    vite: ^8.4.1
+    vite: ^8.4.2
   babel7:
     '@babel/core': ^7.29.17
     '@babel/plugin-transform-runtime': ^7.29.17
     '@babel/runtime': ^7.29.17
+
+minimumReleaseAgeExclude:
+  - vite@8.4.2
 
 patchedDependencies:
   '@emotion/babel-plugin@11.13.5': patches/@emotion__babel-plugin@11.13.5.patch
