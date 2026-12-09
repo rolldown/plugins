@@ -130,10 +130,90 @@ function makeIdFilterToMatchWithQuery(input: string | RegExp): string | RegExp {
   return makeRegexIdFilterToMatchWithQuery(input)
 }
 
-function makeRegexIdFilterToMatchWithQuery(input: RegExp) {
-  return new RegExp(
-    // replace `$` with `(?:\?.*)?$` (ignore `\$`)
-    input.source.replace(/(?<!\\)\$/g, '(?:\\?.*)?$'),
-    input.flags,
-  )
+interface DollarCandidate {
+  index: number
+  inBackref: boolean
+}
+
+const REGEX_SCAN_STATE = {
+  PATTERN: 0,
+  CHARACTER_CLASS: 1,
+  GROUP_NAME: 2,
+  BACKREF_NAME: 3,
+} as const
+type RegexScanState = (typeof REGEX_SCAN_STATE)[keyof typeof REGEX_SCAN_STATE]
+
+function makeRegexIdFilterToMatchWithQuery(input: RegExp): RegExp {
+  const { source, flags } = input
+  if (!source.includes('$')) {
+    return new RegExp(source, flags)
+  }
+
+  const isUnicodeSets = flags.includes('v')
+  let state: RegexScanState = REGEX_SCAN_STATE.PATTERN
+  let charClassDepth = 0
+  let hasNamedGroup = false
+  const candidates: DollarCandidate[] = []
+
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i]
+    if (ch === '\\') {
+      i += 1
+      if (state === REGEX_SCAN_STATE.PATTERN && source.startsWith('k<', i)) {
+        state = REGEX_SCAN_STATE.BACKREF_NAME
+        i += 1
+      }
+      continue
+    }
+
+    switch (state) {
+      case REGEX_SCAN_STATE.CHARACTER_CLASS:
+        if (ch === '[' && isUnicodeSets) {
+          charClassDepth += 1
+        } else if (ch === ']') {
+          charClassDepth -= 1
+          if (charClassDepth === 0) {
+            state = REGEX_SCAN_STATE.PATTERN
+          }
+        }
+        break
+      case REGEX_SCAN_STATE.GROUP_NAME:
+        if (ch === '>') {
+          state = REGEX_SCAN_STATE.PATTERN
+        }
+        break
+      case REGEX_SCAN_STATE.PATTERN:
+      case REGEX_SCAN_STATE.BACKREF_NAME:
+        if (ch === '[') {
+          state = REGEX_SCAN_STATE.CHARACTER_CLASS
+          charClassDepth = 1
+        } else if (ch === '(') {
+          state = REGEX_SCAN_STATE.PATTERN
+          if (source.startsWith('?<', i + 1) && source[i + 3] !== '=' && source[i + 3] !== '!') {
+            state = REGEX_SCAN_STATE.GROUP_NAME
+            hasNamedGroup = true
+            i += 2
+          }
+        } else if (ch === '>') {
+          state = REGEX_SCAN_STATE.PATTERN
+        } else if (ch === '$') {
+          candidates.push({ index: i, inBackref: state === REGEX_SCAN_STATE.BACKREF_NAME })
+        }
+        break
+    }
+  }
+
+  let rewritten = ''
+  let lastIndex = 0
+  for (const candidate of candidates) {
+    // Without a named group, `\k` is an identity escape and a following `$` can be an anchor.
+    if (hasNamedGroup && candidate.inBackref) {
+      continue
+    }
+    rewritten += `${source.slice(lastIndex, candidate.index)}(?:\\?.*)?$`
+    lastIndex = candidate.index + 1
+  }
+  rewritten += source.slice(lastIndex)
+
+  return new RegExp(rewritten, flags)
 }

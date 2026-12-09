@@ -176,4 +176,40 @@ describe('makeIdFiltersToMatchWithQuery', () => {
     expectWithAnyQuery(matcher, '/foo/$bar.ts', false)
     expect(matcher('/foo/$bar.txt?.js')).toBe(true)
   })
+
+  test('supports regex patterns with escaped backslashes before `$`', () => {
+    const endAfterBackslash = makeIdFiltersToMatchWithQuery(/\/foo\\$/)
+    expectWithAnyQuery((path) => endAfterBackslash.test(path), '/foo\\', true)
+    expect(endAfterBackslash.test('/foo\\bar')).toBe(false)
+
+    const literalDollarAfterBackslash = makeIdFiltersToMatchWithQuery(/\/foo\\\$\.js$/)
+    expectWithAnyQuery((path) => literalDollarAfterBackslash.test(path), '/foo\\$.js', true)
+    expectWithAnyQuery((path) => literalDollarAfterBackslash.test(path), '/foo\\.js', false)
+  })
+
+  test('preserves `$` inside character classes', () => {
+    const positiveClass = makeIdFiltersToMatchWithQuery(/^\/[$a-z]+\.js$/)
+    expectWithAnyQuery((path) => positiveClass.test(path), '/$foo.js', true)
+    expect(positiveClass.test('/....js')).toBe(false)
+    expect(positiveClass.test('/?.js')).toBe(false)
+
+    const negatedClass = makeIdFiltersToMatchWithQuery(/^\/foo\/[^/$]+\.js$/)
+    expectWithAnyQuery((path) => negatedClass.test(path), '/foo/bar.min.js', true)
+    expectWithAnyQuery((path) => negatedClass.test(path), '/foo/$bar.js', false)
+
+    const unicodeSetsClass = makeIdFiltersToMatchWithQuery(/^\/[[[a-z]--[q]]$]+\.js$/v)
+    expectWithAnyQuery((path) => unicodeSetsClass.test(path), '/$bar.js', true)
+    expectWithAnyQuery((path) => unicodeSetsClass.test(path), '/q.js', false)
+  })
+
+  test('preserves `$` in named capture groups and backreferences', () => {
+    const namedGroup = makeIdFiltersToMatchWithQuery(/^\/(?<$dir>[$a-z]+)\/\k<$dir>\.js$/)
+    expectWithAnyQuery((path) => namedGroup.test(path), '/$app/$app.js', true)
+    expectWithAnyQuery((path) => namedGroup.test(path), '/$app/other.js', false)
+  })
+
+  test('rewrites `$` after a legacy `\\k` escape', () => {
+    const legacyEscape = makeIdFiltersToMatchWithQuery(new RegExp('^\\k<file$'))
+    expectWithAnyQuery((path) => legacyEscape.test(path), 'k<file', true)
+  })
 })
