@@ -7,7 +7,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { collectOptimizeDepsInclude, type PluginOptions } from './options.ts'
 import type { RolldownBabelPreset } from './rolldownPreset.ts'
-import { stripVTControlCharacters } from 'node:util'
+import { promisify, stripVTControlCharacters } from 'node:util'
+import { execFile } from 'node:child_process'
 
 test('plugin works', async () => {
   const result = await build('foo.js', 'export const result = foo', {
@@ -787,6 +788,13 @@ describe('parallel', () => {
         overrides: [{ presets: [{ preset: () => ({}), rolldown: {} }] }],
       }),
     ).rejects.toThrow('"overrides[0].presets[0]" cannot be sent to a worker thread')
+  })
+
+  test('stops the workers when the vite dev server closes', async () => {
+    const script = fileURLToPath(new URL('./fixtures/dev-server-close.mjs', import.meta.url))
+    // Workers that are still running keep the process alive, and the timeout kills it.
+    const { stdout } = await promisify(execFile)(process.execPath, [script], { timeout: 4_000 })
+    expect(stdout.trim()).toBe('true')
   })
 
   test('rejects a worker count that is not a positive integer', async () => {
